@@ -27,6 +27,7 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.importlinter]
 root_packages = ["expense_tracker"]
+include_external_packages = true
 
 [[tool.importlinter.contracts]]
 name = "Clean Architecture layers"
