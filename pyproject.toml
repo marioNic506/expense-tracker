@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "expense-tracker"
+version = "0.1.0"
+description = "Personal expense tracker built with Clean Architecture"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "import-linter"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.importlinter]
+root_packages = ["expense_tracker"]
+
+[[tool.importlinter.contracts]]
+name = "Clean Architecture layers"
+type = "layers"
+layers = [
+    "expense_tracker.infrastructure",
+    "expense_tracker.adapters",
+    "expense_tracker.application",
+    "expense_tracker.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Core does not use frameworks or drivers"
+type = "forbidden"
+source_modules = ["expense_tracker.domain", "expense_tracker.application"]
+forbidden_modules = ["sqlite3", "argparse", "json"]
+allow_indirect_imports = true
